@@ -1,0 +1,81 @@
+from flask import Flask, request
+
+app = Flask(__name__)
+
+# In-memory database (list of mobiles)
+mobiles = []
+
+# -------------------------
+# POST → Add a mobile
+# -------------------------
+@app.route('/mobiles', methods=['POST'])
+def add_mobile():
+    data = request.json
+
+    # basic validation
+    if not data:
+        return {"error": "Invalid data"}, 400
+
+    mobiles.append(data)
+    return {
+        "message": "Mobile added successfully",
+        "data": data
+    }, 201
+
+
+# -------------------------
+# GET → All mobiles
+# -------------------------
+@app.route('/mobiles', methods=['GET'])
+def get_all_mobiles():
+    return mobiles, 200
+
+
+# -------------------------
+# GET → Mobile by ID
+# -------------------------
+@app.route('/mobiles/<int:id>', methods=['GET'])
+def get_mobile(id):
+    for mobile in mobiles[0]:
+        if mobile["id"] == id:
+            return mobile, 200
+
+    return {"error": "Mobile not found"}, 404
+
+
+# -------------------------
+# PUT → Update mobile by ID
+# -------------------------
+@app.route('/mobiles/<int:id>', methods=['PUT'])
+def update_mobile(id):
+    data = request.json
+
+    for i, mobile in enumerate(mobiles[0]):
+        if mobile["id"] == id:
+            mobiles[0][i] = data
+            return {
+                "message": "Mobile updated successfully",
+                "data": data
+            }, 200
+
+    return {"error": "Mobile not found"}, 404
+
+
+# -------------------------
+# DELETE → Remove mobile by ID
+# -------------------------
+@app.route('/mobiles/<int:id>', methods=['DELETE'])
+def delete_mobile(id):
+    for i, mobile in enumerate(mobiles[0]):
+        if mobile["id"] == id:
+            deleted = mobiles[0].pop(i)
+            return {
+                "message": "Mobile deleted successfully",
+                "data": deleted
+            }, 200
+
+    return {"error": "Mobile not found"}, 404
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

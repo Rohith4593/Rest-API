@@ -1,0 +1,50 @@
+[
+  {
+    "model": "iPhone 14",
+    "brand": "Apple",
+    "price": 69999,
+    "storage": "128GB",
+    "img":"https://tse1.mm.bing.net/th/id/OIP.51RdNDupuTuOifYR-F36RQHaPB?pid=Api&P=0&h=180",
+    "ram": "6GB",
+    "camera": "12MP + 12MP",
+    "screenSize": "6.1 inch",
+    "battery": "3279 mAh",
+    "inStock": true
+  },
+  {
+    "model": "Galaxy S23",
+    "brand": "Samsung",
+    "price": 74999,
+    "storage": "256GB",
+    "img": "https://static1.xdaimages.com/wordpress/wp-content/uploads/2023/01/samsung-galaxy-s23.png",
+    "ram": "8GB",
+    "camera": "50MP + 12MP + 10MP",
+    "screenSize": "6.1 inch",
+    "battery": "3900 mAh",
+    "inStock": true
+  },
+  {
+    "model": "OnePlus 11",
+    "brand": "OnePlus",
+    "price": 56999,
+    "storage": "256GB",
+    "img": "https://s13emagst.akamaized.net/products/52853/52852562/images/res_5c4ffe2a8f37afdeef1ab224780367b7.jpg",
+    "ram": "16GB",
+    "camera": "50MP + 48MP + 32MP",
+    "screenSize": "6.7 inch",
+    "battery": "5000 mAh",
+    "inStock": false
+  },
+  {
+    "model": "Redmi Note 13 Pro",
+    "brand": "Xiaomi",
+    "price": 25999,
+    "storage": "128GB",
+    "img": "https://s13emagst.akamaized.net/products/52853/52852562/images/res_5c4ffe2a8f37afdeef1ab224780367b7.jpg",
+    "ram": "8GB",
+    "camera": "200MP + 8MP + 2MP",
+    "screenSize": "6.67 inch",
+    "battery": "5100 mAh",
+    "inStock": true
+  }
+]

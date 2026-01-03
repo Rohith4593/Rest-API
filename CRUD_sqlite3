@@ -1,0 +1,72 @@
+from flask import Flask, request, jsonify
+import sqlite3
+
+app = Flask(__name__)
+
+def get_db():
+    return sqlite3.connect("mobiles.db")
+
+def init_db():
+    conn = get_db()
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS mobiles (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            brand TEXT,
+            battery TEXT
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+init_db()
+
+@app.route("/")
+def home():
+    return "API is running"
+
+@app.route("/mobiles", methods=["POST"])
+def add_mobile():
+    data = request.json
+    conn = get_db()
+    conn.execute(
+        "INSERT INTO mobiles (brand, battery) VALUES (?, ?)",
+        (data["brand"], data["battery"])
+    )
+    conn.commit()
+    conn.close()
+    return {"message": "Mobile added"}
+
+@app.route("/mobiles", methods=["GET"])
+def get_mobiles():
+    conn = get_db()
+    cursor = conn.execute("SELECT * FROM mobiles")
+    mobiles = [
+        {"id": row[0], "brand": row[1], "battery": row[2]}
+        for row in cursor
+    ]
+    conn.close()
+    return jsonify(mobiles)
+
+@app.route("/mobiles/<int:id>", methods=["PUT"])
+def update_mobile(id):
+    data = request.json
+    conn = get_db()
+    conn.execute(
+        "UPDATE mobiles SET brand=?, battery=? WHERE id=?",
+        (data["brand"], data["battery"], id)
+    )
+    conn.commit()
+    conn.close()
+    return {"message": "Mobile updated"}
+
+@app.route("/mobiles/<int:id>", methods=["DELETE"])
+def delete_mobile(id):
+    conn = get_db()
+    conn.execute("DELETE FROM mobiles WHERE id=?", (id,))
+    conn.commit()
+    conn.close()
+    return {"message": "Mobile deleted"}
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
